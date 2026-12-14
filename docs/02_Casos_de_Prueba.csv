@@ -1,0 +1,19 @@
+ID,Requerimiento,Modulo,Titulo,Tipo,Pasos,Resultado_Esperado,Estado,Bug_ID
+TC-01,REQ-01,Login,Login exitoso con usuario estandar,Smoke / Positivo,1. Ingresar standard_user y secret_sauce. 2. Clic en Login.,Redirige a /inventory.html y muestra el catalogo.,PASS,
+TC-02,REQ-01,Login,Login fallido con contrasena incorrecta,Negativo,1. Ingresar standard_user y wrong_pass. 2. Clic en Login.,Muestra error de credenciales invalidas.,PASS,
+TC-03,REQ-01,Login,Login fallido con campos vacios,Negativo,1. Dejar usuario y contrasena vacios. 2. Clic en Login.,Muestra error: Username is required.,PASS,
+TC-04,REQ-01,Login,Login fallido con usuario bloqueado,Negativo,1. Ingresar locked_out_user y secret_sauce. 2. Clic en Login.,Muestra error: user has been locked out.,PASS,
+TC-05,REQ-01,Login,Cierre de sesion (Logout),Funcional,1. Iniciar sesion. 2. Abrir menu lateral. 3. Clic en Logout.,Cierra sesion y redirige a Login.,PASS,
+TC-06,REQ-05,Seguridad,Acceso directo a /inventory.html sin sesion,Negativo,1. Sin sesion navegar a /inventory.html.,Bloquea acceso y redirige a Login con error.,PASS,
+TC-07,REQ-02,Catalogo,Ordenar productos por nombre (Z a A),Funcional,1. Seleccionar filtro Name (Z to A).,Productos ordenados alfabeticamente descendente.,PASS,
+TC-08,REQ-02,Catalogo,Ordenar productos por precio (menor a mayor),Funcional,1. Seleccionar filtro Price (low to high).,Productos ordenados de $7.99 a $49.99.,PASS,
+TC-09,REQ-02,Catalogo,Visualizacion de imagenes con problem_user,Funcional,1. Login con problem_user. 2. Revisar catalogo.,Cada producto muestra su imagen correspondiente.,FAIL,BUG-01
+TC-10,REQ-03,Carrito,Agregar producto al carrito y validar badge,Smoke / Positivo,1. Clic en Add to cart en Sauce Labs Backpack.,Boton cambia a Remove y badge muestra 1.,PASS,
+TC-11,REQ-03,Carrito,Agregar multiples productos y quitar uno,Funcional,1. Agregar 2 productos. 2. Ir al carrito. 3. Clic en Remove en uno.,Queda 1 producto y badge actualiza a 1.,PASS,
+TC-12,REQ-03,Carrito,Quitar producto desde catalogo con problem_user,Funcional,1. Login con problem_user. 2. Agregar producto. 3. Clic en Remove.,Producto se quita del carrito y boton vuelve a Add to cart.,FAIL,BUG-02
+TC-13,REQ-03,Carrito,Persistencia del carrito al recargar pagina,Regresion,1. Agregar 1 producto. 2. Presionar F5.,Producto permanece en carrito y badge mantiene 1.,PASS,
+TC-14,REQ-04,Checkout,Flujo de compra completo exitoso (E2E),Smoke / Positivo,1. Agregar producto. 2. Checkout. 3. Completar datos. 4. Continue y Finish.,Muestra confirmacion Thank you for your order!.,PASS,
+TC-15,REQ-04,Checkout,Validacion de campos obligatorios vacios,Negativo,1. Ir a Checkout. 2. Dejar campos vacios. 3. Clic en Continue.,Muestra error: First Name is required.,PASS,
+TC-16,REQ-04,Checkout,Calculo de subtotal impuesto 8% y total,Funcional,1. Agregar Backpack ($29.99) y Bike Light ($9.99). 2. Ir a Overview.,Item total $39.98 / Tax $3.20 / Total $43.18.,PASS,
+TC-17,REQ-04,Checkout,Completar checkout con carrito vacio,Borde / Negativo,1. Con 0 productos ir al carrito y clic en Checkout. 2. Completar datos y confirmar.,El sistema deberia impedir checkout con carrito vacio.,FAIL,BUG-03
+TC-18,REQ-04,Checkout,Ingreso de apellido con problem_user,Funcional,1. Login con problem_user. 2. Ir a Checkout. 3. Escribir en Last Name.,Last Name acepta texto sin sobrescribir First Name.,FAIL,BUG-04
