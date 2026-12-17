@@ -37,6 +37,6 @@ Demostrar de forma práctica y documentada el proceso completo de aseguramiento 
 
 ## Autor
 
-**Tomás Javier Celli** — QA Manual · Estudiante de Ingeniería en Informática (UADE)
+**Tomás Javier Celli** — QA Manual 
 - LinkedIn: [linkedin.com/in/tomas-celli](https://www.linkedin.com/in/tomas-celli/)
 - Email: `tomascelli199@gmail.com`
